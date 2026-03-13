@@ -1,0 +1,23 @@
+:root{
+    --bg: #0a0a0a;
+    --panel: #121212;
+    --accent: #00ff41;
+    --text: #00ff41;
+    --text-sec: #008f11;
+    --border: #003b00;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Courier New', monospace; background: var(--bg); color: var(--text);}
+.app-layout{padding:15px;}
+.header{display:flex; flex-direction:column; gap:10px; margin-bottom:15px;}
+.header h2{color: var(--accent);}
+.header input{padding:8px; border:1px solid var(--border); border-radius:5px; background:#000; color:var(--text);}
+.header input:focus{outline:none; border-color: var(--accent);}
+
+.friend-section{margin-bottom:20px;}
+.friend-section h3{font-size:0.9rem; color: var(--text-sec); margin-bottom:5px;}
+.list{display:flex; flex-direction:column; gap:8px;}
+.user-item{display:flex; align-items:center; justify-content:space-between; padding:10px; border:1px solid var(--border); border-radius:5px; background: var(--panel);}
+.user-item button{border:1px solid var(--accent); background:transparent; color: var(--accent); padding:5px 10px; border-radius:3px; cursor:pointer;}
+.user-item button:hover{background: var(--accent); color:var(--bg);}

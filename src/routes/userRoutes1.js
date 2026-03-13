@@ -1,0 +1,20 @@
+const express = require("express");
+const {
+  searchUsers,
+  sendFriendRequest,
+  acceptFriendRequest,
+  getFriends,
+  getFriendRequests
+} = require("../controllers/userController1");
+const { protect } = require("../middleware/authMiddleware1");
+
+const router = express.Router();
+
+// User-related routes
+router.get("/search", protect, searchUsers);
+router.post("/request", protect, sendFriendRequest);
+router.post("/accept", protect, acceptFriendRequest);
+router.get("/friends", protect, getFriends);
+router.get("/requests", protect, getFriendRequests);
+
+module.exports = router;

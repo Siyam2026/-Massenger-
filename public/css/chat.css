@@ -1,0 +1,22 @@
+:root{
+    --bg: #0a0a0a;
+    --panel: #121212;
+    --accent: #00ff41;
+    --text: #00ff41;
+    --text-sec: #008f11;
+    --border: #003b00;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Courier New', monospace; background:var(--bg); color: var(--text);}
+.chat-container{display:flex; flex-direction:column; height:100vh; padding:10px;}
+.chat-header{padding:10px; background: var(--panel); border-bottom:1px solid var(--border);}
+.messages{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:5px; padding:5px;}
+.message{padding:8px 12px; border-radius:5px; max-width:70%;}
+.message.sent{align-self:flex-end; background: rgba(0,255,65,0.1); border:1px solid var(--accent);}
+.message.received{align-self:flex-start; background: var(--panel); border:1px solid var(--border);}
+.chat-form{display:flex; gap:5px; padding:5px; border-top:1px solid var(--border);}
+.chat-form input{flex:1; padding:8px; background:#000; border:1px solid var(--border); border-radius:5px; color: var(--text);}
+.chat-form input:focus{outline:none; border-color: var(--accent);}
+.chat-form button{padding:8px 12px; border:1px solid var(--accent); background:transparent; color: var(--accent); border-radius:3px; cursor:pointer;}
+.chat-form button:hover{background: var(--accent); color:#000;}
