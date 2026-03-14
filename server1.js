@@ -1,3 +1,4 @@
+// server1.js
 const express = require("express");
 const { createServer } = require("http");
 const { Server } = require("socket.io");
@@ -12,39 +13,27 @@ dotenv.config();
 const app = express();
 const httpServer = createServer(app);
 
-const io = new Server(httpServer, {
-  cors: {
-    origin: "*",
-    methods: ["GET", "POST"],
-  },
-});
+// ===== CORS: frontend port অনুযায়ী =====
+app.use(cors({
+  origin: true, // frontend port
+  credentials: true
+}));
 
-const PORT = process.env.PORT || 3000;
-
-// Middleware
+// ===== Middleware =====
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(cors());
 
+// ===== Static files =====
 app.use(express.static(path.join(__dirname, "public")));
-
-// Catch-all route to serve index.html for SPA
- app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "public/index1.html"));
- });
-
-
-// MongoDB connection
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => console.log("Connected to MongoDB"))
-  .catch((err) => console.error("MongoDB connection error:", err));
-
-// Serve uploads folder
 app.use("/uploads", express.static(path.join(__dirname, "public/uploads")));
 
-// Routes
+// ===== MongoDB connection =====
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log("Connected to MongoDB"))
+  .catch(err => console.error("MongoDB connection error:", err));
+
+// ===== Routes =====
 const authRoutes = require("./src/routes/authRoutes1");
 const userRoutes = require("./src/routes/userRoutes1");
 const messageRoutes = require("./src/routes/messageRoutes1");
@@ -55,7 +44,20 @@ app.use("/api/users", userRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/groups", groupRoutes);
 
-// Socket.io users map
+// ===== Catch-all route for SPA =====
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public/index1.html"));
+});
+
+// ===== Socket.io setup =====
+const io = new Server(httpServer, {
+  cors: {
+    origin: "http://localhost:5000", // frontend address
+    methods: ["GET", "POST"],
+    credentials: true
+  }
+});
+
 const users = {}; // userId -> socketId
 
 io.on("connection", (socket) => {
@@ -66,16 +68,14 @@ io.on("connection", (socket) => {
     io.emit("userStatus", { userId, status: "online" });
   });
 
-  socket.on("sendMessage", (data) => {
-    const { receiverId, message } = data;
+  socket.on("sendMessage", ({ receiverId, message }) => {
     const receiverSocketId = users[receiverId];
     if (receiverSocketId) {
       io.to(receiverSocketId).emit("receiveMessage", message);
     }
   });
 
-  socket.on("typing", (data) => {
-    const { receiverId, isTyping, senderName } = data;
+  socket.on("typing", ({ receiverId, isTyping, senderName }) => {
     const receiverSocketId = users[receiverId];
     if (receiverSocketId) {
       io.to(receiverSocketId).emit("userTyping", { isTyping, senderName });
@@ -83,23 +83,22 @@ io.on("connection", (socket) => {
   });
 
   // WebRTC signaling
-  socket.on("callUser", (data) => {
-    const { userToCall, signalData, require, name } = data;
+  socket.on("callUser", ({ userToCall, signalData, require, name }) => {
     const receiverSocketId = users[userToCall];
     if (receiverSocketId) {
       io.to(receiverSocketId).emit("incomingCall", { signal: signalData, require, name });
     }
   });
 
-  socket.on("answerCall", (data) => {
-    const receiverSocketId = users[data.to];
+  socket.on("answerCall", ({ to, signal }) => {
+    const receiverSocketId = users[to];
     if (receiverSocketId) {
-      io.to(receiverSocketId).emit("callAccepted", data.signal);
+      io.to(receiverSocketId).emit("callAccepted", signal);
     }
   });
 
   socket.on("disconnect", () => {
-    const userId = Object.keys(users).find((key) => users[key] === socket.id);
+    const userId = Object.keys(users).find(key => users[key] === socket.id);
     if (userId) {
       delete users[userId];
       io.emit("userStatus", { userId, status: "offline" });
@@ -108,7 +107,8 @@ io.on("connection", (socket) => {
   });
 });
 
-
-  httpServer.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  });
+// ===== Start server =====
+const PORT = process.env.PORT || 5000;
+httpServer.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});

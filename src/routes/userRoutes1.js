@@ -12,8 +12,8 @@ const router = express.Router();
 
 // User-related routes
 router.get("/search", protect, searchUsers);
-router.post("/request", protect, sendFriendRequest);
-router.post("/accept", protect, acceptFriendRequest);
+router.post("/send-request", protect, sendFriendRequest);
+router.post("/accept-request", protect, acceptFriendRequest);
 router.get("/friends", protect, getFriends);
 router.get("/requests", protect, getFriendRequests);
 

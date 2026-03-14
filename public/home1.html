@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operative Connections</title>
-<link rel="stylesheet" href="/css/style2.css">
+<title>Operative Network | Hacker Messenger</title>
+<link rel="stylesheet" href="/css/home1.css">
 </head>
 <body>
-
 <div class="app-layout">
     <!-- Header -->
     <header class="header">
@@ -15,20 +14,22 @@
         <input type="text" id="search-user" placeholder="Search Operatives...">
     </header>
 
+    <!-- Search Results -->
+    <section class="friend-section" id="search-results-section" style="display:none;">
+        <h3>Search Results</h3>
+        <div id="search-results" class="list"></div>
+    </section>
+
     <!-- Active Friends -->
     <section class="friend-section">
         <h3>Active Connections</h3>
-        <div id="friends-list" class="list">
-            <!-- Friends added here -->
-        </div>
+        <div id="friends-list" class="list"></div>
     </section>
 
     <!-- Incoming Requests -->
     <section class="friend-section">
         <h3>Incoming Requests</h3>
-        <div id="requests-list" class="list">
-            <!-- Requests added here -->
-        </div>
+        <div id="requests-list" class="list"></div>
     </section>
 </div>
 
