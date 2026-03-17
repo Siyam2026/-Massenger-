@@ -2,8 +2,8 @@ const CACHE_NAME = 'hacker-messenger-v1';
 const ASSETS = [
   '/',
   '/home1.html',
-  '/login1.html',
-  '/register1.html',
+  '/login2.html',
+  '/register2.html',
   '/chat1.html',
   '/css/style1.css',
   '/js/app1.js',

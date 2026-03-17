@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Hacker Messenger</title>
+<link rel="stylesheet" href="/css/style2.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+<div class="auth-card">
+
+<h1>New Operative</h1>
+
+<form id="register-form" enctype="multipart/form-data">
+
+<div class="form-group">
+<label>Display Name</label>
+<input type="text" name="name" required>
+</div>
+
+<div class="form-group">
+<label>Username</label>
+<input type="text" name="username" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" name="password" minlength="8" maxlength="30" required>
+</div>
+
+<div class="form-group">
+<label>Profile Picture</label>
+<input type="file" name="profilePic" accept="image/*">
+</div>
+
+<div id="error-message"></div>
+
+<button type="submit" style="width:100%">Create Identity</button>
+
+</form>
+
+<p style="margin-top:20px;text-align:center;font-size:0.8rem;">
+Already indexed? <a href="/login2.html">Login here</a>
+</p>
+
+</div>
+
+<script src="/js/register1.js"></script>
+
+</body>
+</html>

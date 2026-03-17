@@ -1,82 +1,103 @@
-/* style2.css - Login Page CSS */
-
 :root{
     --bg: #0a0a0a;
-    --card-bg: #121212;
+    --panel: #121212;
     --accent: #00ff41;
     --text: #00ff41;
     --text-sec: #008f11;
     --border: #003b00;
+    --btn-hover-bg: #00ff41;
+    --btn-hover-text: #0a0a0a;
 }
 
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Courier New', monospace;
 }
 
 body{
+    font-family:'Courier New', monospace;
     background: var(--bg);
     color: var(--text);
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-}
-
-.auth-container{
-    width: 100%;
-    max-width: 400px;
+    min-height: 100vh;
     padding: 15px;
 }
 
-.auth-card{
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 25px;
+/* AUTH CONTAINER */
+.auth-container{
+    width: 100%;
+    max-width: 400px;
+    background: var(--panel);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 30px 25px;
+    box-shadow: 0 0 15px rgba(0,255,65,0.4);
+    transition: all 0.3s ease;
+}
+
+.auth-container:hover{
+    box-shadow: 0 0 25px rgba(0,255,65,0.6);
+}
+
+/* CARD CONTENT */
+.auth-card h1{
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+/* FORM */
+form{
     display: flex;
     flex-direction: column;
     gap: 15px;
-    box-shadow: 0 0 15px rgba(0,255,65,0.2);
-}
-
-.auth-card h1{
-    text-align: center;
-    color: var(--accent);
-    margin-bottom: 10px;
 }
 
 .form-group{
     display: flex;
     flex-direction: column;
-    gap: 5px;
 }
 
 .form-group label{
-    font-size: 0.9rem;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
     color: var(--text-sec);
 }
 
 .form-group input{
     padding: 10px;
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 6px;
     background: #000;
     color: var(--text);
+    transition: all 0.2s ease;
 }
 
 .form-group input:focus{
     outline: none;
     border-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
 }
 
-button{
-    margin-top: 20px;
-    padding: 10px;
+/* ERROR MESSAGE */
+.error-message{
+    color: #ff5555;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 5px 0;
+}
+
+/* BUTTON */
+form button{
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 6px;
     border: 1px solid var(--accent);
-    border-radius: 5px;
     background: transparent;
     color: var(--accent);
     cursor: pointer;
@@ -84,14 +105,44 @@ button{
     transition: all 0.2s ease;
 }
 
-button:hover{
-    background: var(--accent);
-    color: var(--bg);
+form button:hover{
+    background: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+    transform: scale(1.05);
 }
 
-.error-message{
-    color: #ff5555;
-    font-size: 0.8rem;
+/* LOGIN LINK */
+.auth-card p{
     text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--text-sec);
 }
 
+.auth-card a{
+    color: var(--accent);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.auth-card a:hover{
+    text-decoration: underline;
+    color: var(--btn-hover-bg);
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+    .auth-container{
+        padding: 25px 15px;
+    }
+    .auth-card h1{
+        font-size: 1.5rem;
+    }
+    form button{
+        padding: 10px;
+        font-size: 0.95rem;
+    }
+    .form-group input{
+        padding: 8px;
+    }
+}

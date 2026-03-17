@@ -5,85 +5,164 @@
     --text: #00ff41;
     --text-sec: #008f11;
     --border: #003b00;
+    --hr-color: #00ff41;
+    --btn-hover-bg: #00ff41;
+    --btn-hover-text: #0a0a0a;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+
 body{
     font-family:'Courier New', monospace;
     background: var(--bg);
     color: var(--text); 
     padding: 15px;
 }
+
 .app-layout{
     max-width:600px;
     margin:auto;
+    padding: 10px;
 }
 
+/* HEADER */
+.head{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:10px;
+}
+
+.profile-box{
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+#profile-pic{
+    width:60px;
+    height:60px;
+    border-radius:50%;          /* পুরো গোলাকার */
+    border:2px solid var(--accent);
+    object-fit:cover;           /* ছবির aspect ratio ঠিক রাখবে */
+    box-shadow: 0 0 8px rgba(0,255,65,0.6);  /* subtle glowing effect */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#profile-pic:hover{
+    transform: scale(1.1);              /* হালকা zoom */
+    box-shadow: 0 0 12px rgba(0,255,65,0.8);  /* glow আরও prominent */
+}
+
+.name{
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* HR */
+.hr{
+    border: 0;
+    height: 2px;
+    background: var(--hr-color);
+    margin: 10px 0 15px 0;
+    border-radius: 2px;
+}
+
+/* HEADER SECTION */
 .header{
     display:flex;
     flex-direction:column;
     gap:10px;
-    margin-bottom:15px;
+    margin-bottom:20px;
 }
 .header h2{
     color: var(--accent);
+    text-align: center;
+    letter-spacing: 1px;
 }
 .header input{
-    padding:8px; 
+    padding:10px; 
     border:1px solid var(--border);
-    border-radius:5px;
+    border-radius:6px;
     background:#000; 
     color:var(--text);
+    transition: all 0.2s ease;
 }
 .header input:focus{
-    outline:none;
+    outline:none; 
     border-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
 }
 
+/* FRIEND SECTIONS */
 .friend-section{
     margin-bottom:20px;
 }
-
 .friend-section h3{
-    font-size:0.9rem; 
+    font-size:0.95rem; 
     color: var(--text-sec);
-    margin-bottom:5px;
+    margin-bottom:8px;
+    letter-spacing: 0.5px;
 }
 .list{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
+    display:flex; 
+    flex-direction:column; 
+    gap:10px;
 }
 
+/* USER ITEMS */
 .user-item{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:10px;
+    padding:12px 15px;
     border:1px solid var(--border);
-    border-radius:5px; 
+    border-radius:6px; 
     background: var(--panel);
+    transition: all 0.2s ease;
 }
+.user-item:hover{
+    background: rgba(0,255,65,0.05);
+    transform: translateY(-1px);
+}
+.user-item span{
+    font-weight: 500;
+}
+
+/* BUTTONS */
 .user-item button{
     border:1px solid var(--accent);
     background:transparent;
     color: var(--accent);
-    padding:5px 10px;
-    border-radius:3px; 
+    padding:6px 12px;
+    border-radius:4px; 
     cursor:pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
 }
 .user-item button:hover{
-    background: var(--accent); 
-    color:var(--bg);
+    background: var(--btn-hover-bg); 
+    color: var(--btn-hover-text);
+    transform: scale(1.05);
 }
 
+/* NOT FOUND */
 .not-found{
     text-align:center;
     font-size:0.85rem;
     color: #ff5555;
-    padding: 5px;
+    padding: 6px;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+    .app-layout{ padding:8px; }
+    .header input{ padding:8px; }
+    .user-item{ padding:8px 10px; }
+    .profile-box{ width:45px; height:45px; }
+    #profile-pic{ width:45px; height:45px; }
+    .name{ font-size:1rem; }
 }

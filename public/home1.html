@@ -6,9 +6,24 @@
 <title>Operative Network | Hacker Messenger</title>
 <link rel="stylesheet" href="/css/home1.css">
 </head>
+
 <body>
+
 <div class="app-layout">
+
     <!-- Header -->
+    <div class="head">
+
+        <div class="profile-box">
+            <img id="profile-pic" src="/uploads/default-avatar.png" alt="Profile">
+        </div>
+
+        <h2 class="name">Name</h2>
+
+    </div>
+
+    <hr class="hr">
+
     <header class="header">
         <h2>OPERATIVE NETWORK</h2>
         <input type="text" id="search-user" placeholder="Search Operatives...">
@@ -20,17 +35,18 @@
         <div id="search-results" class="list"></div>
     </section>
 
+    <!-- Incoming Requests -->
+    <section class="friend-section">
+        <h3>Incoming Requests</h3>
+        <div id="requests-list" class="list"></div>
+    </section>
+
     <!-- Active Friends -->
     <section class="friend-section">
         <h3>Active Connections</h3>
         <div id="friends-list" class="list"></div>
     </section>
 
-    <!-- Incoming Requests -->
-    <section class="friend-section">
-        <h3>Incoming Requests</h3>
-        <div id="requests-list" class="list"></div>
-    </section>
 </div>
 
 <script src="/js/app1.js"></script>

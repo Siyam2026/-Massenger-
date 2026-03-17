@@ -1,10 +1,11 @@
 const express = require("express");
-const {
+const { 
   searchUsers,
   sendFriendRequest,
   acceptFriendRequest,
   getFriends,
-  getFriendRequests
+  getFriendRequests,
+  getUserById
 } = require("../controllers/userController1");
 const { protect } = require("../middleware/authMiddleware1");
 
@@ -16,5 +17,5 @@ router.post("/send-request", protect, sendFriendRequest);
 router.post("/accept-request", protect, acceptFriendRequest);
 router.get("/friends", protect, getFriends);
 router.get("/requests", protect, getFriendRequests);
-
+router.get("/:id", protect, getUserById);
 module.exports = router;
